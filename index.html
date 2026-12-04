@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Letters 💌</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:#3b2a6b;
+  background:linear-gradient(#8fd3ff 0%,#c9efff 55%,#fff3c4 100%);background-attachment:fixed;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.deco span{position:absolute;font-size:34px;opacity:.9;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+#create{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{margin:6px 0 2px;font-size:34px;font-weight:800;text-align:center;color:#e8590c;text-shadow:2px 2px 0 #fff}
+.sub{text-align:center;margin:0 0 14px;font-size:16px;color:#4c3a86}
+.card{background:#fff;border:4px solid var(--c);border-radius:26px;padding:14px 16px 16px;margin:14px 0;box-shadow:0 6px 0 var(--c)}
+.card h2{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+.num{background:var(--c);color:#fff;width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-size:18px}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;font-size:18px;border:3px dashed #c5b8f5;border-radius:16px;padding:10px 14px;background:#fffdf5;color:#3b2a6b;outline:none}
+textarea{min-height:170px;resize:vertical;font-family:'Patrick Hand','Baloo 2',sans-serif;font-size:21px;line-height:1.5}
+input:focus,textarea:focus{border-color:#ff6b9d}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-size:18px;font-weight:700;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s;display:inline-block}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.red{background:#ff4d6d}.green{background:#2fbf71}.blue{background:#339af0}.purple{background:#9775fa}.orange{background:#ff922b}
+.btn.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.tip{font-size:15px;margin:8px 2px 0;color:#6b5aa8}
+.status{margin-top:10px;font-size:17px;font-weight:700;min-height:26px}
+.status.ok{color:#1f9d57}.status.err{color:#d6336c}
+.hint{background:#fff4e6;border-radius:14px;padding:8px 12px;margin-top:10px;font-size:15px;color:#9a4b00}
+#stage{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:20px}
+.envwrap{perspective:1100px;text-align:center;transition:opacity .6s,transform .6s}
+.envwrap.gone{opacity:0;transform:translateY(60px) scale(.9);pointer-events:none}
+.env{position:relative;width:min(86vw,380px);aspect-ratio:3/2;margin:0 auto;border-radius:18px;padding:9px;cursor:pointer;
+  background:repeating-linear-gradient(135deg,#ff4d6d 0 14px,#fff 14px 28px,#339af0 28px 42px,#fff 42px 56px);
+  box-shadow:0 14px 0 rgba(0,0,0,.12);animation:wiggle 2.4s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes wiggle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-6px)}}
+.inner{position:relative;width:100%;height:100%;border-radius:10px;background:#ffd166}
+.letter-peek{position:absolute;left:7%;right:7%;top:6%;bottom:8%;background:#fffdf0;border-radius:8px;z-index:2;
+  background-image:repeating-linear-gradient(#fffdf0 0 17px,#cfe8ff 17px 19px);
+  transition:transform 1s cubic-bezier(.3,1.3,.5,1) .55s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.open .letter-peek{transform:translateY(-62%) rotate(-3deg)}
+.front{position:absolute;inset:0;z-index:3;background:#ff8fab;border-radius:10px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:#ff6b95;transform-origin:top;
+  clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease,z-index 0s .3s,background .3s}
+.open .flap{transform:rotateX(180deg);z-index:1;background:#ffb0c8}
+.addr{position:absolute;z-index:5;left:0;right:0;bottom:12%;text-align:center;font-family:'Patrick Hand',sans-serif;
+  font-size:clamp(20px,6vw,28px);color:#5a1a3a;pointer-events:none;padding:0 18% 0 8%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.stamp{position:absolute;z-index:5;right:6%;bottom:9%;width:18%;aspect-ratio:1;background:#fff;border:3px dashed #ff4d6d;
+  border-radius:8px;display:grid;place-items:center;font-size:clamp(20px,6vw,30px);transform:rotate(6deg);pointer-events:none}
+.taphint{margin-top:26px;font-size:24px;font-weight:800;color:#e8590c;text-shadow:2px 2px 0 #fff;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+.reader{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;padding:12px 12px 14px;
+  background:linear-gradient(#ffe3f1,#e3f2ff);transform:translateY(105%);transition:transform .9s cubic-bezier(.2,1.1,.3,1)}
+.reader.show{transform:none}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:680px;width:100%;margin:0 auto 8px}
+.rhead .btn{padding:6px 14px;font-size:15px}
+.rtitle{font-weight:800;font-size:20px;color:#e8590c;text-shadow:1px 1px 0 #fff;text-align:center}
+.paper{position:relative;flex:1;overflow:auto;max-width:680px;width:100%;margin:0 auto;border-radius:20px;
+  background:#fffdf0 repeating-linear-gradient(transparent 0 38px,#d0e8ff 38px 40px);background-attachment:local;
+  border:4px solid #ffd166;box-shadow:0 6px 0 #ffd166;padding:14px 18px 40px 46px}
+.paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:#ffb3c6}
+#letterText{font-family:'Patrick Hand','Baloo 2',sans-serif;font-size:clamp(22px,5.6vw,29px);line-height:40px;white-space:pre-wrap;word-wrap:break-word}
+.w{padding:1px 3px;border-radius:9px;cursor:pointer}
+.w.done{color:#7048e8}
+.w.cur{background:#ffe066;color:#d6336c;box-shadow:0 0 0 3px #ffe066;font-weight:700}
+.controls{max-width:680px;width:100%;margin:10px auto 0;background:#fff;border:4px solid #9775fa;border-radius:24px;padding:10px 12px;box-shadow:0 5px 0 #9775fa}
+.seekrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.seekrow span{min-width:92px;text-align:right}
+input[type=range]{flex:1;accent-color:#ff4d6d;height:28px}
+.btns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:4px}
+.btns .btn{padding:10px 16px;font-size:17px}
+.btns .big{width:72px;height:72px;padding:0;font-size:32px;display:grid;place-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span style="left:6%;top:8%">☁️</span><span style="left:78%;top:5%;animation-delay:-2s">⭐</span>
+  <span style="left:88%;top:38%;animation-delay:-4s">🎈</span><span style="left:3%;top:55%;animation-delay:-1s">🌈</span>
+  <span style="left:70%;top:82%;animation-delay:-3s">☁️</span><span style="left:14%;top:90%;animation-delay:-5s">✨</span>
+</div>
+
+<main id="create">
+  <h1>💌 Love Letters</h1>
+  <p class="sub">Write a letter, read it out loud, and send it in a magic envelope!</p>
+
+  <section class="card" style="--c:#ff6b9d">
+    <h2><span class="num">1</span> Who is the letter for?</h2>
+    <input type="text" id="to" maxlength="40" placeholder="e.g. Grandma, Mia, Daddy…" autocomplete="off">
+  </section>
+
+  <section class="card" style="--c:#fcc419">
+    <h2><span class="num">2</span> Paste or type your letter</h2>
+    <textarea id="text" placeholder="Dear Mia, I miss you so much…"></textarea>
+    <p class="tip">💡 Read these exact words when you record so the glowing words match your voice.</p>
+  </section>
+
+  <section class="card" style="--c:#51cf66">
+    <h2><span class="num">3</span> Record your voice</h2>
+    <div class="row">
+      <button class="btn red rec" id="recBtn">🎤 Record</button>
+      <span id="recTime" style="font-weight:800;font-size:20px"></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="btn purple" for="fileIn">📁 Choose a voice recording</label>
+    </div>
+    <input class="sr" type="file" id="fileIn" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.ogg,.webm">
+    <p class="tip">If the mic doesn't work, record with your phone's recorder app and choose the file above.</p>
+    <div class="status" id="aStatus"></div>
+    <audio id="recPlayback" controls hidden style="width:100%;margin-top:8px"></audio>
+    <div class="hint" id="micHelp" hidden>The microphone isn't available inside this window. Record your voice with your phone's Voice Memos / Recorder app, then tap <b>Choose a voice recording</b> to add it.</div>
+  </section>
+
+  <section class="card" style="--c:#339af0">
+    <h2><span class="num">4</span> Try it, then send it</h2>
+    <input type="password" id="code" placeholder="Passcode" aria-label="Passcode" autocomplete="current-password">
+    <div class="row" style="margin-top:12px">
+      <button class="btn orange" id="previewBtn" disabled>👀 Preview the envelope</button>
+      <button class="btn green" id="saveBtn" disabled>💌 Create link</button>
+    </div>
+    <div class="status" id="sStatus"></div>
+    <div id="linkBox" hidden>
+      <input type="text" id="link" readonly aria-label="Letter link">
+      <div class="row" style="margin-top:12px"><button class="btn blue" id="shareBtn">📤 Share link</button></div>
+    </div>
+    <p class="tip">Anyone with the link can open the letter. No login needed.</p>
+  </section>
+</main>
+
+<p id="loading" class="sub" style="position:relative;z-index:1;margin-top:40vh" hidden></p>
+
+<div id="stage" hidden>
+  <div class="envwrap" id="envwrap">
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="inner">
+        <div class="letter-peek"></div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="addr" id="addr"></div>
+        <div class="stamp">⭐</div>
+      </div>
+    </div>
+    <div class="taphint" id="taphint">Tap to open! 💌</div>
+  </div>
+
+  <div class="reader" id="reader">
+    <div class="rhead">
+      <button class="btn orange" id="closeBtn">✉️ Close</button>
+      <div class="rtitle" id="rtitle">A letter for you</div>
+      <button class="btn blue" id="editBtn">✏️ Edit</button>
+    </div>
+    <div class="paper" id="paper"><div id="letterText"></div></div>
+    <div class="controls">
+      <div class="seekrow">
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Position">
+        <span id="time">0:00 / 0:00</span>
+      </div>
+      <div class="btns">
+        <button class="btn blue" id="backBtn" aria-label="Back 5 seconds">⏪ 5s</button>
+        <button class="btn red big" id="playBtn" aria-label="Play">▶</button>
+        <button class="btn blue" id="fwdBtn" aria-label="Forward 5 seconds">5s ⏩</button>
+      </div>
+    </div>
+  </div>
+  <audio id="au" preload="auto" playsinline></audio>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var S={to:'',text:'',blob:null,url:null,start:0,end:0,duration:0,pauses:[],times:null,ready:false};
+var recipient=false;
+var LOOKAHEAD=0.12; /* highlight a touch early so it feels in sync */
+
+var letterId=new URLSearchParams(location.search).get('id');
+if(letterId){recipient=true;$('create').hidden=true}
+
+var fmt=function(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+
+/* ---------- create: inputs ---------- */
+function refresh(){
+  S.to=$('to').value.trim();S.text=$('text').value;
+  var ok=S.text.trim().length>0&&S.ready;
+  $('previewBtn').disabled=!ok;$('saveBtn').disabled=!ok;
+}
+$('to').addEventListener('input',refresh);$('text').addEventListener('input',refresh);
+function setStatus(el,msg,cls){el.textContent=msg;el.className='status'+(cls?' '+cls:'')}
+
+/* ---------- audio analysis: speech span + pauses ---------- */
+function metaDuration(url){
+  return new Promise(function(res){
+    var a=new Audio();a.preload='metadata';var done=false;
+    var fin=function(v){if(!done){done=true;res(isFinite(v)?v:0)}};
+    a.onloadedmetadata=function(){fin(a.duration)};a.onerror=function(){fin(0)};
+    setTimeout(function(){fin(0)},4000);a.src=url;
+  });
+}
+async function analyze(blob){
+  var dur=0,start=0,end=0,pauses=[];
+  try{
+    var buf=await blob.arrayBuffer();
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    var ctx=new Ctx();
+    var ab=await new Promise(function(res,rej){var p=ctx.decodeAudioData(buf,res,rej);if(p&&p.catch)p.catch(rej)});
+    if(ctx.close)ctx.close();
+    dur=ab.duration;
+    var d=ab.getChannelData(0),W=0.02,win=Math.max(1,Math.floor(ab.sampleRate*W)),n=Math.floor(d.length/win);
+    var rms=new Float32Array(n),peak=0,i,j;
+    for(i=0;i<n;i++){var s=0;for(j=0;j<win;j++){var v=d[i*win+j];s+=v*v}rms[i]=Math.sqrt(s/win);if(rms[i]>peak)peak=rms[i]}
+    var th=Math.max(0.006,peak*0.08);
+    var a=0;while(a<n&&rms[a]<th)a++;
+    var b=n-1;while(b>a&&rms[b]<th)b--;
+    /* speech starts right where energy rises (tiny pad), not 150ms before */
+    start=Math.max(0,a*W-0.04);end=Math.min(dur,(b+1)*W+0.12);
+    if(end-start<0.5){start=0;end=dur}
+    /* pauses inside speech: quiet runs >= 0.18s */
+    var run=-1;
+    for(i=a;i<=b+1;i++){
+      var quiet=i<=b&&rms[i]<th;
+      if(quiet&&run<0)run=i;
+      if(!quiet&&run>=0){
+        var ps=run*W,pe=i*W;
+        if(pe-ps>=0.18&&run>a)pauses.push([+ps.toFixed(3),+pe.toFixed(3)]);
+        run=-1;
+      }
+    }
+  }catch(e){
+    dur=await metaDuration(S.url);start=0;end=dur;pauses=[];
+  }
+  S.duration=dur;S.start=start;S.end=end;S.pauses=pauses;
+}
+
+/* ---------- audio loading ---------- */
+function guessType(f){
+  if(f.type&&f.type!=='application/octet-stream')return f.type;
+  var n=(f.name||'').toLowerCase();
+  if(/\.m4a$|\.mp4$|\.aac$/.test(n))return 'audio/mp4';
+  if(/\.mp3$/.test(n))return 'audio/mpeg';
+  if(/\.wav$/.test(n))return 'audio/wav';
+  if(/\.ogg$/.test(n))return 'audio/ogg';
+  if(/\.webm$/.test(n))return 'audio/webm';
+  if(/\.caf$/.test(n))return 'audio/x-caf';
+  return 'audio/mp4';
+}
+async function setAudio(blob){
+  if(S.url&&S.url.indexOf('blob:')===0)URL.revokeObjectURL(S.url);
+  S.blob=blob;S.url=URL.createObjectURL(blob);S.ready=false;S.times=null;refresh();
+  setStatus($('aStatus'),'Listening to your recording…');
+  await analyze(blob);
+  S.ready=true;
+  var pb=$('recPlayback');pb.src=S.url;pb.hidden=false;
+  setStatus($('aStatus'),'✅ Got it! Your voice is ready ('+fmt(S.duration)+')','ok');
+  refresh();
+}
+$('fileIn').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(f){var t=guessType(f);setAudio(f.type===t?f:new Blob([f],{type:t}))}
+  e.target.value='';
+});
+
+/* ---------- recording in the browser ---------- */
+var rec=null,stream=null,chunks=[],timer=null,t0=0;
+$('recBtn').addEventListener('click',async function(){
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    var opts={audioBitsPerSecond:48000};
+    if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/mp4'))opts.mimeType='audio/mp4';
+    rec=new MediaRecorder(stream,opts);
+  }catch(e){
+    $('micHelp').hidden=false;
+    setStatus($('aStatus'),'Microphone not available here — record with Voice Memos, then choose the file below.','err');
+    return;
+  }
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){
+    stream.getTracks().forEach(function(t){t.stop()});clearInterval(timer);
+    $('recBtn').textContent='🎤 Record again';$('recBtn').classList.remove('on');$('recTime').textContent='';
+    setAudio(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));
+  };
+  rec.start();t0=Date.now();
+  $('recBtn').textContent='⏹ Stop';$('recBtn').classList.add('on');
+  setStatus($('aStatus'),'Recording… read your letter out loud!');
+  timer=setInterval(function(){$('recTime').textContent=fmt((Date.now()-t0)/1000)},250);
+});
+
+/* ---------- word timing ----------
+   1. weight each word by syllables, plus extra weight for pauses after punctuation
+   2. snap sentence/comma boundaries to real pauses found in the recording
+   3. interpolate word start times between those anchors */
+function tokenize(text){
+  var out=[];
+  text.split(/(\s+)/).forEach(function(t){
+    if(!t)return;
+    if(/^\s+$/.test(t)){if(out.length&&/\n/.test(t))out[out.length-1].nl=true}
+    else out.push({w:t,nl:false});
+  });
+  return out;
+}
+function syl(w){
+  var c=w.toLowerCase().replace(/[^a-zÀ-ɏ0-9]/g,'');
+  if(!c)return 0.4;
+  var m=c.match(/[aeiouyà-ÿ]+/g),n=m?m.length:0;
+  if(n>1&&/[^aeiouy]e$/.test(c)&&!/le$/.test(c))n--;
+  if(/^\d+$/.test(c))n=c.length*1.5;
+  return Math.max(1,n)+c.length*0.06;
+}
+function computeTimes(toks,start,end,pauses){
+  var n=toks.length;if(!n)return[];
+  var sy=[],pw=[],c=[0],i;
+  for(i=0;i<n;i++){
+    var w=toks[i].w;sy.push(syl(w));
+    var p=0;
+    if(i<n-1){
+      if(/[.!?…]["'”’)\]]*$/.test(w)||toks[i].nl)p=3;
+      else if(/[,;:—–-]["'”’)\]]*$/.test(w))p=1.3;
+    }
+    pw.push(p);c.push(c[i]+sy[i]+p);
+  }
+  var total=c[n]||1;
+  var anchors=[[0,start]],used={},span=Math.max(0.1,end-start);
+  var tol=Math.max(0.9,span*0.12);
+  for(i=0;i<n-1;i++){
+    if(!pw[i])continue;
+    var eW=c[i+1]-pw[i],sW=c[i+1];
+    var last=anchors[anchors.length-1];
+    var pred=last[1]+(eW-last[0])*(end-last[1])/Math.max(0.001,total-last[0]);
+    var best=-1,bs=1e9;
+    for(var k=0;k<pauses.length;k++){
+      if(used[k])continue;
+      var ps=pauses[k][0],pe=pauses[k][1];
+      if(ps<=last[1]+0.05)continue;
+      var mid=(ps+pe)/2,dist=Math.abs(mid-pred);
+      if(dist>tol)continue;
+      var sc=dist-Math.min(pe-ps,1)*(pw[i]>2?0.6:0.3);
+      if(sc<bs){bs=sc;best=k}
+    }
+    if(best>=0){
+      used[best]=1;
+      anchors.push([eW,pauses[best][0]]);
+      anchors.push([sW,pauses[best][1]]);
+    }
+  }
+  anchors.push([total,end]);
+  var times=[],a=0;
+  for(i=0;i<n;i++){
+    var x=c[i];
+    while(a<anchors.length-2&&x>=anchors[a+1][0])a++;
+    var A=anchors[a],B=anchors[a+1],dx=B[0]-A[0];
+    times.push(dx>0?A[1]+(x-A[0])*(B[1]-A[1])/dx:A[1]);
+  }
+  for(i=1;i<n;i++)if(times[i]<times[i-1])times[i]=times[i-1];
+  return times.map(function(t){return +t.toFixed(3)});
+}
+
+/* ---------- reader ---------- */
+var words=[],times=[],lastIdx=-2,raf=0,dragging=false,opened=false;
+var au=$('au');
+
+function buildReader(){
+  var box=$('letterText');box.textContent='';words=[];
+  var toks=[];
+  S.text.split(/(\s+)/).forEach(function(tok){
+    if(!tok)return;
+    if(/^\s+$/.test(tok)){box.appendChild(document.createTextNode(tok));return}
+    var sp=document.createElement('span');sp.className='w';sp.textContent=tok;sp.dataset.i=words.length;
+    box.appendChild(sp);words.push(sp);
+  });
+  toks=tokenize(S.text);
+  var end=S.end||S.duration;
+  if(S.times&&S.times.length===words.length)times=S.times;
+  else{times=computeTimes(toks,S.start,end,S.pauses||[]);S.times=times}
+  $('seek').max=S.duration||1;
+  au.src=S.url;lastIdx=-2;
+  $('rtitle').textContent=S.to?('A letter for '+S.to):'A letter for you';
+  $('addr').textContent=S.to?('To: '+S.to):'A letter for you!';
+  hl(0);tickOnce();
+}
+function hl(t){
+  var idx=-1;
+  if(words.length){
+    var endT=S.end||S.duration;
+    if(t>=endT-0.05&&t>0)idx=words.length;
+    else{
+      var tt=t+LOOKAHEAD,lo=0,hi=words.length-1;
+      if(tt>=times[0]){while(lo<hi){var m=(lo+hi+1)>>1;if(times[m]<=tt)lo=m;else hi=m-1}idx=lo}
+    }
+  }
+  if(idx===lastIdx)return;lastIdx=idx;
+  for(var i=0;i<words.length;i++)words[i].className='w'+(i<idx?' done':i===idx?' cur':'');
+  if(idx>=0&&idx<words.length){
+    var el=words[idx],box=$('paper');
+    var y=el.offsetTop-box.scrollTop;
+    if(y<box.clientHeight*0.2||y>box.clientHeight*0.65)box.scrollTo({top:Math.max(0,el.offsetTop-box.clientHeight*0.35),behavior:'smooth'});
+  }
+}
+function tickOnce(){
+  var t=au.currentTime||0;
+  if(!dragging)$('seek').value=t;
+  $('time').textContent=fmt(t)+' / '+fmt(S.duration);
+  hl(t);
+}
+function loop(){tickOnce();if(!au.paused&&!au.ended)raf=requestAnimationFrame(loop)}
+function setPlayIcon(){$('playBtn').textContent=(au.paused||au.ended)?'▶':'⏸';$('playBtn').setAttribute('aria-label',au.paused?'Play':'Pause')}
+['play','playing'].forEach(function(ev){au.addEventListener(ev,function(){setPlayIcon();cancelAnimationFrame(raf);loop()})});
+['pause','ended'].forEach(function(ev){au.addEventListener(ev,function(){setPlayIcon();tickOnce()})});
+['seeked','timeupdate'].forEach(function(ev){au.addEventListener(ev,tickOnce)});
+function seekTo(t){au.currentTime=Math.min(Math.max(0,t),S.duration||t);tickOnce()}
+$('playBtn').addEventListener('click',function(){
+  if(au.paused||au.ended){if(au.ended||au.currentTime>=(S.duration||1e9)-0.05)au.currentTime=0;au.play().catch(function(){})}
+  else au.pause();
+});
+$('backBtn').addEventListener('click',function(){seekTo(au.currentTime-5)});
+$('fwdBtn').addEventListener('click',function(){seekTo(au.currentTime+5)});
+var seek=$('seek');
+seek.addEventListener('input',function(){dragging=true;au.currentTime=parseFloat(seek.value);$('time').textContent=fmt(au.currentTime)+' / '+fmt(S.duration);hl(au.currentTime)});
+['change','pointerup','touchend'].forEach(function(ev){seek.addEventListener(ev,function(){dragging=false;tickOnce()})});
+$('letterText').addEventListener('click',function(e){
+  var sp=e.target.closest('.w');if(!sp)return;
+  seekTo(times[+sp.dataset.i]);au.play().catch(function(){});
+});
+
+/* ---------- envelope ---------- */
+function resetEnvelope(){
+  opened=false;$('env').classList.remove('open');$('envwrap').classList.remove('gone');
+  $('reader').classList.remove('show');$('taphint').hidden=false;
+}
+function openEnvelope(){
+  if(opened)return;opened=true;
+  $('env').classList.add('open');$('taphint').hidden=true;
+  setTimeout(function(){$('envwrap').classList.add('gone');$('reader').classList.add('show')},1800);
+}
+$('env').addEventListener('click',openEnvelope);
+$('env').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
+$('closeBtn').addEventListener('click',function(){au.pause();au.currentTime=0;lastIdx=-2;tickOnce();$('paper').scrollTop=0;resetEnvelope()});
+
+function showStage(){
+  $('create').hidden=true;$('stage').hidden=false;
+  buildReader();resetEnvelope();window.scrollTo(0,0);
+}
+$('previewBtn').addEventListener('click',function(){refresh();S.times=null;showStage()});
+$('editBtn').addEventListener('click',function(){au.pause();$('stage').hidden=true;$('create').hidden=false;resetEnvelope()});
+
+/* ---------- create a share link ---------- */
+function blobToDataUrl(b){
+  return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=rej;fr.readAsDataURL(b)});
+}
+$('saveBtn').addEventListener('click',async function(){
+  refresh();var st=$('sStatus'),btn=$('saveBtn');
+  var code=$('code').value;
+  if(!code){setStatus(st,'Enter the passcode first.','err');return}
+  btn.disabled=true;$('linkBox').hidden=true;
+  setStatus(st,'Sealing your letter…');
+  try{
+    var times=computeTimes(tokenize(S.text),S.start,S.end||S.duration,S.pauses||[]);
+    var dataUrl=await blobToDataUrl(S.blob);
+    var body=JSON.stringify({to:S.to,text:S.text,start:S.start,end:S.end,duration:S.duration,pauses:S.pauses,times:times,audio:dataUrl});
+    if(new Blob([body]).size>4000000)throw new Error('That recording is too big. Please make a shorter one.');
+    var r=await fetch('/api/create',{method:'POST',headers:{'content-type':'application/json','x-passcode':encodeURIComponent(code)},body:body});
+    var out=await r.json().catch(function(){return {}});
+    if(!r.ok)throw new Error(out.error||('Server error '+r.status));
+    $('link').value=location.origin+'/?id='+out.id;$('linkBox').hidden=false;
+    setStatus(st,'💌 Your link is ready!','ok');
+  }catch(e){setStatus(st,e.message||'Something went wrong.','err')}
+  btn.disabled=false;
+});
+$('shareBtn').addEventListener('click',async function(){
+  var url=$('link').value;
+  try{
+    if(navigator.share)await navigator.share({title:'A love letter for you 💌',url:url});
+    else{await navigator.clipboard.writeText(url);setStatus($('sStatus'),'Link copied!','ok')}
+  }catch(e){}
+});
+
+/* ---------- start: open a letter from its link ---------- */
+async function loadLetter(){
+  var msg=$('loading');msg.hidden=false;msg.textContent='Fetching your letter… 💌';
+  try{
+    var r=await fetch('/api/letter?id='+encodeURIComponent(letterId));
+    if(!r.ok)throw new Error(r.status);
+    var d=await r.json();
+    S.to=d.to||'';S.text=d.text||'';S.url=d.audio;S.start=d.start||0;S.end=d.end||d.duration||0;
+    S.duration=d.duration||0;S.pauses=d.pauses||[];S.times=d.times||null;S.ready=true;
+    msg.hidden=true;$('editBtn').style.visibility='hidden';showStage();
+  }catch(e){msg.textContent="We couldn't open this letter. Check the link and try again."}
+}
+if(recipient)loadLetter();
+</script>
+</body>
+</html>
